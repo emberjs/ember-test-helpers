@@ -78,6 +78,7 @@ import {
 import type { Owner } from "@ember/test-helpers/build-owner";
 import type { DebugInfo as BackburnerDebugInfo } from "@ember/runloop/-private/backburner";
 import type { Resolver as EmberResolver } from "@ember/owner";
+import type EngineInstance from "@ember/engine/instance";
 import Application from "@ember/application";
 import type { IDOMElementDescriptor } from "dom-element-descriptors";
 
@@ -174,6 +175,8 @@ expectTypeOf(currentURL).toEqualTypeOf<() => string>();
 expectTypeOf(render).toMatchTypeOf<
   (templateOrComponent: object, options?: { owner?: Owner }) => Promise<void>
 >();
+expectTypeOf(render).toBeCallableWith({}, { owner: {} as EngineInstance });
+expectTypeOf(render).toBeCallableWith({}, { owner: {} as Owner });
 expectTypeOf(rerender).toMatchTypeOf<() => Promise<void>>();
 expectTypeOf(clearRender).toEqualTypeOf<() => Promise<void>>();
 

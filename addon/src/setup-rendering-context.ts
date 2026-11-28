@@ -8,6 +8,7 @@ import {
 import settled from './settled.ts';
 import getRootElement from './dom/get-root-element.ts';
 import type { Owner } from './build-owner.ts';
+import type EmberOwner from '@ember/owner';
 import getTestMetadata from './test-metadata.ts';
 import { runHooks } from './helper-hooks.ts';
 import isComponent from './-internal/is-component.ts';
@@ -54,11 +55,14 @@ function supportsRenderRootComponent(owner: Owner): boolean {
 
 /**
   @private
-  @param {Ember.ApplicationInstance} owner the current owner instance
+  @param {Owner} owner the owner to look the template up in, the app's or an engine's
   @param {string} templateFullName the fill template name
   @returns {Template} the template representing `templateFullName`
 */
-function lookupTemplate(owner: Owner, templateFullName: `${string}:${string}`) {
+function lookupTemplate(
+  owner: EmberOwner,
+  templateFullName: `${string}:${string}`,
+) {
   const template = owner.lookup(templateFullName);
   if (typeof template === 'function') return template(owner);
   return template;
@@ -88,7 +92,7 @@ export interface RenderOptions {
     it is possible to specify the _engine's_ owner instead of the host
     applications.
   */
-  owner?: Owner;
+  owner?: EmberOwner;
 }
 
 const RENDER_CONTEXT_CAPABILITIES = capabilities('3.13', {
