@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-11-28)
+
+* @ember/test-helpers 5.8.1 (patch)
+
+#### :bug: Bug Fix
+* `@ember/test-helpers`
+  * [#1592](https://github.com/emberjs/ember-test-helpers/pull/1592) Accept any `@ember/owner` Owner in `render` options ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 1
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+
 ## Release (2026-11-03)
 
 * @ember/test-helpers 5.8.0 (minor)
