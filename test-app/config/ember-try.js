@@ -122,6 +122,21 @@ module.exports = async function () {
         },
       },
       {
+        name: 'ember-alpha-drop-classic-features',
+        env: {
+          EMBER_DROP_CLASSIC_FEATURES: 'true',
+        },
+        npm: {
+          devDependencies: {
+            '@glimmer/interfaces': '~0.92.0',
+            'ember-source': 'alpha',
+            'ember-cli': '^6.10.0',
+            'ember-resolver': '^13.1.0',
+            '@ember/string': '3.0.1',
+          },
+        },
+      },
+      {
         name: 'ember-default',
         npm: {
           devDependencies: {},
