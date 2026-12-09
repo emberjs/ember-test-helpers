@@ -11,6 +11,7 @@ import {
 import { setResolverRegistry } from '../helpers/resolver';
 import hasEmberVersion from '@ember/test-helpers/has-ember-version';
 import { isTesting } from '@ember/debug';
+import { isDestroyed, isDestroying } from '@ember/destroyable';
 
 import hasjQuery from '../helpers/has-jquery';
 import ajax from '../helpers/ajax';
@@ -42,13 +43,13 @@ module('teardownContext', function (hooks) {
 
   test('it destroys any instances created', async function (assert) {
     let instance = context.owner.lookup('service:foo');
-    assert.notOk(instance.isDestroyed, 'precond - not destroyed');
-    assert.notOk(instance.isDestroying, 'precond - not destroying');
+    assert.notOk(isDestroyed(instance), 'precond - not destroyed');
+    assert.notOk(isDestroying(instance), 'precond - not destroying');
 
     await teardownContext(context);
 
-    assert.ok(instance.isDestroyed, 'destroyed');
-    assert.ok(instance.isDestroying, 'destroying');
+    assert.ok(isDestroyed(instance), 'destroyed');
+    assert.ok(isDestroying(instance), 'destroying');
   });
 
   test('it sets isTesting() to false', async function (assert) {
