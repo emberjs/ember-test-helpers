@@ -104,6 +104,7 @@ jobs:
           - ember-release
           - ember-beta
           - ember-canary
+          - ember-alpha-drop-classic-features
           - ember-default
           - embroider-safe
           - embroider-optimized

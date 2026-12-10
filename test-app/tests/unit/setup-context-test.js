@@ -212,7 +212,7 @@ module('setupContext', function (hooks) {
           class extends Service {
             @injectService bar;
             someMethod() {
-              this.set('bar.someProp', 'derp');
+              this.bar.someProp = 'derp';
             }
           }
         );
@@ -220,11 +220,11 @@ module('setupContext', function (hooks) {
         let subject = context.owner.lookup('service:foo');
         let bar = context.owner.lookup('service:bar');
 
-        assert.notOk(bar.get('someProp'), 'precond - initially undefined');
+        assert.notOk(bar.someProp, 'precond - initially undefined');
 
         subject.someMethod();
 
-        assert.equal(bar.get('someProp'), 'derp', 'property updated');
+        assert.equal(bar.someProp, 'derp', 'property updated');
       });
 
       module('warnings', function () {
