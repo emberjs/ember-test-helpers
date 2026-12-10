@@ -1,5 +1,15 @@
 # Changelog
 
+## Release (2026-12-10)
+
+
+
+#### :house: Internal
+* [#1594](https://github.com/emberjs/ember-test-helpers/pull/1594) Add a CI scenario for EMBER_DROP_CLASSIC_FEATURES ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
 ## Release (2026-11-28)
 
 * @ember/test-helpers 5.8.1 (patch)
