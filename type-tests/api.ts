@@ -76,7 +76,7 @@ import {
   type HookUnregister,
 } from "@ember/test-helpers";
 import type { Owner } from "@ember/test-helpers/build-owner";
-import type { DebugInfo as BackburnerDebugInfo } from "@ember/runloop/-private/backburner";
+import type { _backburner } from "@ember/runloop";
 import type { Resolver as EmberResolver } from "@ember/owner";
 import type EngineInstance from "@ember/engine/instance";
 import Application from "@ember/application";
@@ -230,7 +230,9 @@ expectTypeOf(pauseTest).toEqualTypeOf<() => Promise<void>>();
 expectTypeOf(resumeTest).toEqualTypeOf<() => void>();
 
 // Debug Helpers
-expectTypeOf(getDebugInfo).toEqualTypeOf<() => BackburnerDebugInfo | null>();
+expectTypeOf(getDebugInfo).toEqualTypeOf<
+  () => ReturnType<(typeof _backburner)["getDebugInfo"]> | null
+>();
 expectTypeOf(registerDebugInfoHelper).toEqualTypeOf<
   (debugInfoHelper: { name: string; log: () => void }) => void
 >();

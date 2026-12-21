@@ -1,8 +1,3 @@
-import type {
-  Backburner,
-  DeferredActionQueues,
-} from '@ember/runloop/-private/backburner';
-
 export { setResolver, getResolver } from './resolver.ts';
 export { getApplication, setApplication } from './application.ts';
 export { default as hasEmberVersion } from './has-ember-version.ts';
@@ -77,11 +72,3 @@ export { default as scrollTo } from './dom/scroll-to.ts';
 export { default as waitForFocus } from './dom/wait-for-focus.ts';
 
 export type { Target } from './dom/-target.ts';
-
-// Declaration-merge for our internal purposes.
-declare module '@ember/runloop' {
-  interface PrivateBackburner extends Backburner {
-    hasTimers(): boolean;
-    currentInstance: DeferredActionQueues | null;
-  }
-}
