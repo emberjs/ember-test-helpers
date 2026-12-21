@@ -2,7 +2,6 @@
 // "provides" this public API, but does not for earlier versions. As a result,
 // this type will be `any`.
 import { _backburner } from '@ember/runloop';
-import type { DebugInfo as BackburnerDebugInfo } from '@ember/runloop/-private/backburner';
 import {
   type DebugInfoHelper,
   debugInfoHelpers,
@@ -17,6 +16,7 @@ const PENDING_TEST_WAITERS = 'Pending test waiters';
 const SCHEDULED_ASYNC = 'Scheduled async';
 const SCHEDULED_AUTORUN = 'Scheduled autorun';
 
+type BackburnerDebugInfo = ReturnType<(typeof _backburner)['getDebugInfo']>;
 type MaybeDebugInfo = BackburnerDebugInfo | null;
 
 interface SettledState {
